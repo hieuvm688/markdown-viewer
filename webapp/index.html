@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Markdown Viewer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Inter', 'Segoe UI', 'Arial', 'sans-serif']
+          },
+          colors: {
+            ink: '#17202a',
+            mist: '#f4f8fb',
+            line: '#d8e4ec',
+            brand: '#1976d2'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-mist text-ink font-sans">
+  <main class="min-h-screen">
+    <section class="border-b border-line bg-white/90 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h1 class="text-2xl font-bold tracking-normal text-ink sm:text-3xl">Markdown Viewer</h1>
+          <p class="mt-1 max-w-2xl text-sm leading-6 text-slate-600">Mở file Markdown bằng nút chọn file hoặc kéo thả trực tiếp vào vùng xem.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="fileInput" class="inline-flex cursor-pointer items-center gap-2 rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand">
+            <span aria-hidden="true">📄</span>
+            Chọn file .md
+          </label>
+          <input id="fileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" class="sr-only" />
+          <button id="clearBtn" type="button" class="inline-flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
+            <span aria-hidden="true">↺</span>
+            Làm mới
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-7xl gap-5 px-5 py-5 lg:grid-cols-[320px_1fr]">
+      <aside class="rounded-lg border border-line bg-white p-4 shadow-sm">
+        <div class="space-y-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">File đang mở</p>
+            <p id="fileName" class="mt-2 break-words text-base font-semibold text-ink">Chưa chọn file</p>
+            <p id="fileMeta" class="mt-1 text-sm text-slate-500">Kéo file Markdown vào vùng bên phải.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="rounded-md bg-slate-50 p-3">
+              <p class="text-xs font-medium text-slate-500">Dòng</p>
+              <p id="lineCount" class="mt-1 text-lg font-bold">0</p>
+            </div>
+            <div class="rounded-md bg-slate-50 p-3">
+              <p class="text-xs font-medium text-slate-500">Từ</p>
+              <p id="wordCount" class="mt-1 text-lg font-bold">0</p>
+            </div>
+          </div>
+          <div class="rounded-md border border-dashed border-line bg-slate-50 p-3 text-sm leading-6 text-slate-600">
+            Nội dung được xử lý ngay trên trình duyệt của bạn. Ứng dụng không tải file lên máy chủ.
+          </div>
+        </div>
+      </aside>
+
+      <section id="dropZone" class="min-h-[70vh] rounded-lg border border-line bg-white shadow-sm transition">
+        <div id="emptyState" class="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
+          <div class="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-3xl text-brand">↓</div>
+          <h2 class="mt-5 text-xl font-bold text-ink">Thả file Markdown vào đây</h2>
+          <p class="mt-2 max-w-md text-sm leading-6 text-slate-600">Hỗ trợ `.md`, `.markdown`, `.txt`. Sau khi mở, nội dung sẽ hiển thị dạng đọc với heading, danh sách, bảng, code block và liên kết.</p>
+        </div>
+        <article id="preview" class="markdown-body hidden px-6 py-6 sm:px-8 lg:px-10"></article>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

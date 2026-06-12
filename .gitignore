@@ -1,0 +1,21 @@
+# Core build outputs
+**/bin/
+**/obj/
+**/publish/
+
+# Visual Studio / VS Code files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userprefs
+*.db
+*.suo
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
