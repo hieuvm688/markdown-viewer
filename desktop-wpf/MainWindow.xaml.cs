@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace MarkdownViewer.Wpf;
@@ -41,13 +42,18 @@ public partial class MainWindow : Window
         }
     }
 
+    private void PasteButton_Click(object sender, RoutedEventArgs e)
+    {
+        PasteMarkdownFromClipboard();
+    }
+
     private void ClearButton_Click(object sender, RoutedEventArgs e)
     {
         Document.Blocks.Clear();
         Viewer.Visibility = Visibility.Collapsed;
         EmptyState.Visibility = Visibility.Visible;
-        FileNameText.Text = "Chua chon file";
-        FileMetaText.Text = "Keo file Markdown vao vung ben phai.";
+        FileNameText.Text = "Chua co noi dung";
+        FileMetaText.Text = "Keo file Markdown vao vung ben phai hoac dan text.";
         LineCountText.Text = "0";
         WordCountText.Text = "0";
         Title = "Markdown Viewer";
@@ -80,6 +86,14 @@ public partial class MainWindow : Window
         }
     }
 
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if ((Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control && e.Key == Key.V)
+        {
+            e.Handled = PasteMarkdownFromClipboard(showEmptyClipboardMessage: false);
+        }
+    }
+
     public void OpenMarkdownFile(string path)
     {
         if (!File.Exists(path)) return;
@@ -94,20 +108,66 @@ public partial class MainWindow : Window
         try
         {
             var text = File.ReadAllText(path);
-            RenderMarkdown(text);
             var info = new FileInfo(path);
-            FileNameText.Text = info.Name;
-            FileMetaText.Text = $"{info.Length / 1024.0:F1} KB - Cap nhat: {info.LastWriteTime:dd/MM/yyyy HH:mm}";
-            LineCountText.Text = CountLines(text).ToString("N0");
-            WordCountText.Text = WordRegex.Matches(text).Count.ToString("N0");
-            Title = $"Markdown Viewer - {info.Name}";
-            EmptyState.Visibility = Visibility.Collapsed;
-            Viewer.Visibility = Visibility.Visible;
+            ShowMarkdownContent(
+                text,
+                info.Name,
+                $"{info.Length / 1024.0:F1} KB - Cap nhat: {info.LastWriteTime:dd/MM/yyyy HH:mm}",
+                info.Name);
         }
         catch (Exception ex)
         {
             MessageBox.Show(this, $"Khong the mo file.\n\n{ex.Message}", "Loi doc file", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+    }
+
+    private bool PasteMarkdownFromClipboard(bool showEmptyClipboardMessage = true)
+    {
+        try
+        {
+            if (!Clipboard.ContainsText())
+            {
+                if (showEmptyClipboardMessage)
+                {
+                    MessageBox.Show(this, "Clipboard khong co text Markdown de dan.", "Khong co noi dung", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                return false;
+            }
+
+            var text = Clipboard.GetText();
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                if (showEmptyClipboardMessage)
+                {
+                    MessageBox.Show(this, "Clipboard dang trong hoac chi co khoang trang.", "Khong co noi dung", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                return false;
+            }
+
+            ShowMarkdownContent(
+                text,
+                "Noi dung vua dan",
+                $"{text.Length:N0} ky tu - Dan luc: {DateTime.Now:dd/MM/yyyy HH:mm}",
+                "Clipboard");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, $"Khong the doc text tu clipboard.\n\n{ex.Message}", "Loi clipboard", MessageBoxButton.OK, MessageBoxImage.Error);
+            return true;
+        }
+    }
+
+    private void ShowMarkdownContent(string markdown, string sourceName, string metaText, string titleSuffix)
+    {
+        RenderMarkdown(markdown);
+        FileNameText.Text = sourceName;
+        FileMetaText.Text = metaText;
+        LineCountText.Text = CountLines(markdown).ToString("N0");
+        WordCountText.Text = WordRegex.Matches(markdown).Count.ToString("N0");
+        Title = $"Markdown Viewer - {titleSuffix}";
+        EmptyState.Visibility = Visibility.Collapsed;
+        Viewer.Visibility = Visibility.Visible;
     }
 
     private void RenderMarkdown(string markdown)

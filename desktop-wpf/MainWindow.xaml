@@ -4,7 +4,8 @@
         Title="Markdown Viewer" Width="1080" Height="720" MinWidth="760" MinHeight="520"
         Icon="Assets/AppIcon.ico"
         Background="#F4F8FB" FontFamily="Be Vietnam Pro, Segoe UI, Arial"
-        AllowDrop="True" DragOver="Window_DragOver" Drop="Window_Drop">
+        AllowDrop="True" DragOver="Window_DragOver" Drop="Window_Drop"
+        PreviewKeyDown="Window_PreviewKeyDown">
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
@@ -19,13 +20,19 @@
         </Grid.ColumnDefinitions>
         <StackPanel>
           <TextBlock Text="Markdown Viewer" FontSize="28" FontWeight="Bold" Foreground="#17202A" />
-          <TextBlock Text="Mở hoặc kéo thả file Markdown để đọc nội dung dạng view." Margin="0,4,0,0" Foreground="#607085" FontSize="14" />
+          <TextBlock Text="Mở, kéo thả file Markdown hoặc dán text để đọc nội dung dạng view." Margin="0,4,0,0" Foreground="#607085" FontSize="14" />
         </StackPanel>
         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
           <Button Click="OpenButton_Click" Background="#1976D2" Foreground="White" BorderThickness="0" Margin="0,0,10,0">
             <StackPanel Orientation="Horizontal">
               <TextBlock Text="📄" Margin="0,0,8,0" />
               <TextBlock Text="Chọn file" />
+            </StackPanel>
+          </Button>
+          <Button Click="PasteButton_Click" Background="White" Foreground="#1976D2" BorderBrush="#B6D7F4" Margin="0,0,10,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="T" FontWeight="Bold" Margin="0,0,8,0" />
+              <TextBlock Text="Dán text" />
             </StackPanel>
           </Button>
           <Button Click="ClearButton_Click" Background="White" Foreground="#334155" BorderBrush="#D8E4EC">
@@ -47,9 +54,9 @@
 
       <Border x:Name="FileInfoPanel" Grid.Column="0" Background="White" CornerRadius="8" BorderBrush="#D8E4EC" BorderThickness="1" Padding="18">
         <StackPanel>
-          <TextBlock Text="FILE ĐANG MỞ" Foreground="#64748B" FontSize="12" FontWeight="Bold" />
-          <TextBlock x:Name="FileNameText" Text="Chưa chọn file" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="17" FontWeight="Bold" Foreground="#17202A" />
-          <TextBlock x:Name="FileMetaText" Text="Kéo file Markdown vào vùng bên phải." TextWrapping="Wrap" Margin="0,5,0,18" Foreground="#64748B" FontSize="13" />
+          <TextBlock Text="NỘI DUNG ĐANG XEM" Foreground="#64748B" FontSize="12" FontWeight="Bold" />
+          <TextBlock x:Name="FileNameText" Text="Chưa có nội dung" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="17" FontWeight="Bold" Foreground="#17202A" />
+          <TextBlock x:Name="FileMetaText" Text="Kéo file Markdown vào vùng bên phải hoặc dán text." TextWrapping="Wrap" Margin="0,5,0,18" Foreground="#64748B" FontSize="13" />
 
           <UniformGrid Columns="2" Margin="0,0,0,18">
             <Border Background="#F8FAFC" CornerRadius="6" Padding="12" Margin="0,0,6,0">
@@ -99,7 +106,7 @@
               <TextBlock Text="↓" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30" Foreground="#1976D2" />
             </Border>
             <TextBlock Text="Thả file Markdown vào đây" TextAlignment="Center" Margin="0,18,0,8" FontSize="22" FontWeight="Bold" Foreground="#17202A" />
-            <TextBlock Text="Hỗ trợ .md, .markdown, .txt. Nội dung sẽ hiển thị với heading, danh sách, quote, code block và liên kết." TextAlignment="Center" TextWrapping="Wrap" Foreground="#607085" LineHeight="22" />
+            <TextBlock Text="Hỗ trợ .md, .markdown, .txt và nội dung Markdown dán từ clipboard. Nội dung sẽ hiển thị với heading, danh sách, quote, code block và liên kết." TextAlignment="Center" TextWrapping="Wrap" Foreground="#607085" LineHeight="22" />
           </StackPanel>
 
           <FlowDocumentScrollViewer x:Name="Viewer" Visibility="Collapsed" Padding="28" VerticalScrollBarVisibility="Auto" IsToolBarVisible="False">
